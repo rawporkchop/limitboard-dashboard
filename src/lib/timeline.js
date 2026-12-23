@@ -22,7 +22,7 @@ export function num(v) {
 export const isOk = (v) => v === true || v === 1 || v === 'pass' || v === 'ok';
 
 // An analog net's label and unit. TIMELINE.md says analog values are volts, but some
-// writers put another unit at the end of the net name ("I(U21 discharge) mA"), and an
+// writers put another unit at the end of the net name ("I(load) mA"), and an
 // optional fifth field may name it outright. Volts if neither.
 const UNIT = /^(.*\S)\s+((?:[pnu\u00B5mkM]?(?:V|A|W|Hz|\u03A9))|%|\u00B0C)$/;
 export function analogUnit(net, unit) {
