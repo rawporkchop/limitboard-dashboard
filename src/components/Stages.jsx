@@ -1,10 +1,14 @@
 import { label } from '../lib/format.js';
+import { caseHref } from '../lib/route.js';
 
 const STATE = { pass: 'Pass', fail: 'Fail', empty: 'No tests', planned: 'Planned' };
-const CASE = { pass: 'Pass', fail: 'Fail', skip: 'Skip', xfail: 'Known' };
+export const CASE = { pass: 'Pass', fail: 'Fail', skip: 'Skip', xfail: 'Known' };
 
-function Cases({ stage }) {
-  const cases = stage.suites.flatMap((su) => su.cases.map((c) => ({ ...c, group: c.group || su.name })));
+export const stageCases = (stage) =>
+  stage.suites.flatMap((su) => su.cases.map((c) => ({ ...c, group: c.group || su.name })));
+
+function Cases({ team, stage }) {
+  const cases = stageCases(stage);
   const grouped = new Set(cases.map((c) => c.group)).size > 1;
   const rows = [];
   cases.forEach((c, i) => {
@@ -13,16 +17,18 @@ function Cases({ stage }) {
     }
     rows.push(
       <li key={`${c.group}-${c.name}`} className={c.status}>
-        <span>{label(c.name)}</span>
-        <span className="st">{CASE[c.status]}</span>
-        {c.message && c.status !== 'pass' && <span className="msg">{c.message}</span>}
+        <a href={caseHref(team, stage.owner, stage.id, c)}>
+          <span>{label(c.name)}</span>
+          <span className="st">{CASE[c.status]}</span>
+          {c.message && c.status !== 'pass' && <span className="msg">{c.message}</span>}
+        </a>
       </li>,
     );
   });
   return <ul className="cases">{rows}</ul>;
 }
 
-function Stage({ stage }) {
+function Stage({ team, stage }) {
   const n = stage.counts;
   const total = n.pass + n.fail + n.skip + n.xfail;
   const planned = stage.state === 'planned';
@@ -37,27 +43,27 @@ function Stage({ stage }) {
   return (
     <details className={`stage ${stage.state}`} open={stage.state === 'fail'}>
       <summary className="row">{head}</summary>
-      <Cases stage={stage} />
+      <Cases team={team} stage={stage} />
     </details>
   );
 }
 
-function StageList({ stages, label }) {
+function StageList({ team, stages, label }) {
   return (
     <section className="stages" aria-label={label}>
-      {stages.map((s) => <Stage key={`${s.owner}-${s.id}`} stage={s} />)}
+      {stages.map((s) => <Stage key={`${s.owner}-${s.id}`} team={team} stage={s} />)}
     </section>
   );
 }
 
 // One section per owner: "Shared" first, then the team.
-export default function Stages({ stages, owners }) {
+export default function Stages({ team, stages, owners }) {
   return owners.map((o) => {
     const mine = stages.filter((s) => s.owner === o.id);
     return (
       <div className="team" key={o.id}>
         <h2>{o.name}</h2>
-        {mine.length ? <StageList stages={mine} label={o.name} /> : <p className="empty">No stages yet.</p>}
+        {mine.length ? <StageList team={team} stages={mine} label={o.name} /> : <p className="empty">No stages yet.</p>}
       </div>
     );
   });

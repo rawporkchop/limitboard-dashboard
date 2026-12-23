@@ -5,4 +5,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/limitboard-dashboard/',
   plugins: [react()],
+  // three.js lives in its own lazily loaded chunk (Board3D), about 1 MB.
+  build: { chunkSizeWarningLimit: 1200 },
 });

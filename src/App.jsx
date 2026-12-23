@@ -1,40 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
 import { config } from './lib/config.js';
-import { setToken } from './lib/auth.js';
 import { useHashRoute } from './lib/route.js';
-import { AuthError, MissingError, isDemo, loadStatus } from './lib/source.js';
+import { isDemo } from './lib/source.js';
+import { useStatus } from './lib/useStatus.js';
 import Header from './components/Header.jsx';
 import Stages from './components/Stages.jsx';
 import History from './components/History.jsx';
 import TokenForm from './components/TokenForm.jsx';
 import TeamIndex from './components/TeamIndex.jsx';
+import CasePage from './components/CasePage.jsx';
 
 function TeamPage({ team }) {
-  const [status, setStatus] = useState(null);
-  const [error, setError] = useState(null); // { auth: bool, message }
-
-  const load = useCallback(async () => {
-    setError(null);
-    setStatus(null);
-    try {
-      setStatus(await loadStatus(team.id));
-    } catch (e) {
-      if (e instanceof AuthError) setError({ auth: true, message: e.message === 'no token' ? '' : 'Not authorized.' });
-      else if (e instanceof MissingError) setError({ auth: false, message: 'No results yet.' });
-      else setError({ auth: false, message: e.message });
-    }
-  }, [team.id]);
-
-  useEffect(() => { load(); }, [load]);
-
-  const signIn = (t) => { setToken(t); load(); };
-  const signOut = () => { setToken(''); setStatus(null); setError({ auth: true, message: '' }); };
-
+  const { status, error, signIn, signOut } = useStatus(team.id);
   return (
     <>
       <main>
         <Header team={team} status={status} />
-        {status && <Stages stages={status.stages} owners={status.owners} />}
+        {status && <Stages team={team.id} stages={status.stages} owners={status.owners} />}
         {status && <History runs={status.history} />}
         {error?.auth && <TokenForm onSubmit={signIn} />}
         {error?.message && <p className="message">{error.message}</p>}
@@ -47,7 +28,11 @@ function TeamPage({ team }) {
 }
 
 export default function App() {
-  const route = useHashRoute();
-  const team = config.teams.find((t) => t.id === route);
-  return team ? <TeamPage key={team.id} team={team} /> : <TeamIndex teams={config.teams} />;
+  const [teamId, owner, stage, group, name] = useHashRoute();
+  const team = config.teams.find((t) => t.id === teamId);
+  if (!team) return <TeamIndex teams={config.teams} />;
+  if (owner && stage && name !== undefined) {
+    return <CasePage key={location.hash} team={team} owner={owner} stageId={stage} group={group} name={name} />;
+  }
+  return <TeamPage key={team.id} team={team} />;
 }

@@ -1,5 +1,5 @@
 {
- "schema": 3,
+ "schema": 4,
  "project": "LIMIT-1 Audio",
  "team": {
   "id": "arthur",
@@ -53,154 +53,308 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.006
+       "time": 0.006,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "xfail",
        "message": "Sample message.",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 05",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 06",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 07",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 08",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 09",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 10",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 11",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 12",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 13",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 14",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 15",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 16",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 17",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 18",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 19",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 20",
        "group": "group 4",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 21",
        "group": "group 4",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 22",
        "group": "group 4",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       }
      ]
     }

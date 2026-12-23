@@ -1,5 +1,5 @@
 {
- "schema": 3,
+ "schema": 4,
  "project": "LIMIT-1 Audio",
  "team": {
   "id": "oliver",
@@ -53,154 +53,308 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.006
+       "time": 0.006,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "xfail",
        "message": "Sample message.",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 05",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 06",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 07",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 08",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 09",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 10",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 11",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 12",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 13",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 14",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 15",
        "group": "group 2",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 16",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 17",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 18",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 19",
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 20",
        "group": "group 4",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 21",
        "group": "group 4",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 22",
        "group": "group 4",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.001,
+       "targets": [
+        "U1",
+        "R1",
+        "C1",
+        "net:SENSE"
+       ],
+       "timeline": ""
       }
      ]
     }
@@ -239,63 +393,126 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1.8e-05
+       "time": 1.8e-05,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-a.0.json"
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-a.1.json"
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-a.2.json"
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-a.3.json"
       },
       {
        "name": "case 05",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 06",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 07",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 08",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 09",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       }
      ]
     },
@@ -307,56 +524,112 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 3e-06
+       "time": 3e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-b.0.json"
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 2e-06
+       "time": 2e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-b.1.json"
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-b.2.json"
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.000149
+       "time": 0.000149,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-b.3.json"
       },
       {
        "name": "case 05",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.001403
+       "time": 0.001403,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 06",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1.5e-05
+       "time": 1.5e-05,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 07",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 08",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       }
      ]
     },
@@ -368,28 +641,56 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 2e-06
+       "time": 2e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-c.0.json"
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-c.1.json"
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-c.2.json"
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-c.3.json"
       }
      ]
     },
@@ -401,56 +702,112 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 2e-06
+       "time": 2e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-d.0.json"
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 2e-06
+       "time": 2e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-d.1.json"
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-d.2.json"
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": "oliver/behavioral/suite-d.3.json"
       },
       {
        "name": "case 05",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 06",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 1e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 07",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 4e-06
+       "time": 4e-06,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       },
       {
        "name": "case 08",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 0.0,
+       "targets": [
+        "U2",
+        "U4",
+        "net:SDA",
+        "net:SCL"
+       ],
+       "timeline": ""
       }
      ]
     }
@@ -476,28 +833,52 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.025
+       "time": 0.025,
+       "targets": [
+        "U1",
+        "U2",
+        "net:RESET"
+       ],
+       "timeline": "oliver/emulation/suite-a.0.json"
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.015
+       "time": 0.015,
+       "targets": [
+        "U1",
+        "U2",
+        "net:RESET"
+       ],
+       "timeline": "oliver/emulation/suite-a.1.json"
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.008
+       "time": 0.008,
+       "targets": [
+        "U1",
+        "U2",
+        "net:RESET"
+       ],
+       "timeline": "oliver/emulation/suite-a.2.json"
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.016
+       "time": 0.016,
+       "targets": [
+        "U1",
+        "U2",
+        "net:RESET"
+       ],
+       "timeline": "oliver/emulation/suite-a.3.json"
       }
      ]
     }
