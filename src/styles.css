@@ -25,6 +25,8 @@ h1 { margin: 0; font-weight: 500; font-size: 44px; letter-spacing: 0.22em; line-
 .meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .stages { margin-top: 72px; border-top: var(--rule); }
+.team { margin-top: 72px; }
+.team .stages { margin-top: 0; }
 .stage { border-bottom: var(--rule); }
 
 .row {

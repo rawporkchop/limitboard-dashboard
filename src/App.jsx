@@ -29,7 +29,7 @@ export default function App() {
     <>
       <main>
         <Header status={status} />
-        {status && <Stages stages={status.stages} />}
+        {status && <Stages stages={status.stages} teams={status.teams} />}
         {status && <History runs={status.history} />}
         {error?.auth && <TokenForm onSubmit={signIn} />}
         {error?.message && <p className="message">{error.message}</p>}
