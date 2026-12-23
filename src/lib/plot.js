@@ -76,6 +76,13 @@ export function linePath(points, x, y) {
   return d;
 }
 
+// Finite points with no finite neighbour: linePath draws nothing for them (a bare
+// moveto), so they are drawn as dots instead.
+export function lonePoints(points) {
+  const ok = (k) => k >= 0 && k < points.length && Number.isFinite(points[k][1]);
+  return points.filter((_, k) => ok(k) && !ok(k - 1) && !ok(k + 1));
+}
+
 // An SVG step path through track [{t, v}], held to time `end`.
 export function stepPath(track, end, x, y) {
   let d = '';

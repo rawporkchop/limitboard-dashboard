@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { decimate, extent, linePath, stepPath } from '../lib/plot.js';
+import { decimate, extent, linePath, lonePoints, stepPath } from '../lib/plot.js';
 import { lastAt, num, seriesAt } from '../lib/timeline.js';
 import Strip from './Strip.jsx';
 
@@ -9,7 +9,8 @@ const scaleY = (lo, hi, h) => (v) => h - PAD - ((v - lo) / (hi - lo)) * (h - 2 *
 const scaleX = ([t0, t1], w) => (t) => ((t - t0) / (t1 > t0 ? t1 - t0 : 1)) * w;
 
 // A state machine as boxes, one per value it held; the one at the playhead is filled.
-function StateBoxes({ track, range, now, w, h }) {
+// Memoised so it redraws only when the playhead moves into another box.
+const StateBoxes = memo(function StateBoxes({ track, range, now, w, h }) {
   const x = scaleX(range, w);
   return track.map((p, k) => {
     const x0 = x(p.t);
@@ -23,7 +24,7 @@ function StateBoxes({ track, range, now, w, h }) {
       </g>
     );
   });
-}
+});
 
 const AnalogLine = memo(function AnalogLine({ track, range, w, h }) {
   const d = useMemo(() => {
@@ -46,12 +47,14 @@ const SeriesLine = memo(function SeriesLine({ s, w, h }) {
     const span = s.values.length > 1 ? s.values.length - 1 : 1;
     const x = (i) => (i / span) * w;
     const pts = decimate(s.values, w);
-    return { path: linePath(pts, x, y), zero: lo < 0 && hi > 0 ? y(0) : null, lo, hi, drawn: pts.length };
+    const dots = lonePoints(pts).map(([a, v]) => [x(a), y(v)]);
+    return { path: linePath(pts, x, y), dots, zero: lo < 0 && hi > 0 ? y(0) : null, lo, hi };
   }, [s, w, h]);
   return (
     <>
       {d.zero !== null && <line className="zero" x1={0} x2={w} y1={d.zero} y2={d.zero} />}
       <path className="line" d={d.path} />
+      {d.dots.map(([cx, cy], k) => <circle key={k} className="dot" cx={cx} cy={cy} r={2} />)}
       <text className="scale" x={3} y={11}>{num(d.hi)} {s.unit}</text>
       <text className="scale" x={3} y={h - 2}>{num(d.lo)} {s.unit}</text>
     </>
@@ -108,9 +111,10 @@ export default function Lanes({ m, t, state, onSeek }) {
       {nets.length > 0 && <h3>Analog</h3>}
       {nets.map(([name, track]) => {
         const cur = state.analog.get(name);
+        const { label, unit } = m.units.get(name) ?? { label: name, unit: 'V' };
         return (
-          <Row key={name} name={name} sub="V" value={cur ? `${num(cur.v)} V` : '\u2013'}>
-            <Strip range={range} t={t} onSeek={onSeek} height={40} label={`${name} volts over time`}>
+          <Row key={name} name={label} sub={unit} value={cur ? `${num(cur.v)} ${unit}` : '\u2013'}>
+            <Strip range={range} t={t} onSeek={onSeek} height={40} label={`${label}, ${unit}, over time`}>
               {(w, h) => <AnalogLine track={track} range={range} w={w} h={h} />}
             </Strip>
           </Row>

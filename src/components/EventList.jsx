@@ -23,9 +23,19 @@ const Row = memo(function Row({ e, when, gpio, onSeek }) {
   );
 });
 
+// Rows in blocks, so that as the playhead moves only the block it is in redraws:
+// every other block gets the same clamped index and skips rendering.
+const BLOCK = 100;
+const Block = memo(function Block({ rows, at, gpio, onSeek }) {
+  return rows.map(([e, i]) => (
+    <Row key={i} e={e} when={i === at ? 'now' : i > at ? 'later' : ''} gpio={gpio} onSeek={onSeek} />
+  ));
+});
+
 // Every event, newest bold, later ones italic. Kind buttons narrow it to the
-// kinds picked (none picked shows all).
-export default function EventList({ m, index, gpio, onSeek }) {
+// kinds picked (none picked shows all). Memoised: during playback it redraws only
+// when the playhead passes an event, and then only one block of rows.
+export default memo(function EventList({ m, index, gpio, onSeek }) {
   const [shown, setShown] = useState(() => new Set());
   const toggle = (k) => setShown((cur) => {
     const next = new Set(cur);
@@ -37,6 +47,11 @@ export default function EventList({ m, index, gpio, onSeek }) {
     () => m.events.map((e, i) => [e, i]).filter(([e]) => !shown.size || shown.has(e[1])),
     [m, shown],
   );
+  const blocks = useMemo(() => {
+    const out = [];
+    for (let k = 0; k < rows.length; k += BLOCK) out.push(rows.slice(k, k + BLOCK));
+    return out;
+  }, [rows]);
   const kinds = [...m.kinds].sort((a, b) => b[1] - a[1]);
   return (
     <>
@@ -51,11 +66,14 @@ export default function EventList({ m, index, gpio, onSeek }) {
         </div>
       )}
       <ol className="events">
-        {rows.map(([e, i]) => (
-          <Row key={i} e={e} when={i === index ? 'now' : i > index ? 'later' : ''} gpio={gpio} onSeek={onSeek} />
-        ))}
+        {blocks.map((b) => {
+          const lo = b[0][1];
+          const hi = b.at(-1)[1];
+          const at = index < lo ? lo - 1 : index > hi ? hi + 1 : index;
+          return <Block key={lo} rows={b} at={at} gpio={gpio} onSeek={onSeek} />;
+        })}
         {!rows.length && <li className="none">No events{shown.size ? ' of these kinds' : ''}.</li>}
       </ol>
     </>
   );
-}
+});

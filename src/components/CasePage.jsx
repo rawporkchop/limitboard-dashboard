@@ -34,6 +34,8 @@ function useLoad(fn, deps) {
   return [value, error];
 }
 
+const sameSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+
 function Result({ team, stage, c }) {
   const [board, boardError] = useLoad(loadBoard, []);
   const [timeline, timelineError] = useLoad(
@@ -41,7 +43,11 @@ function Result({ team, stage, c }) {
     [team.id, c.timeline],
   );
   const [live, setLive] = useState({ high: EMPTY, active: EMPTY });
-  const onState = useCallback((s) => setLive(s), []);
+  // Playback reports its state every frame; the board only needs to redraw when
+  // the nets driven high or the parts spoken to change.
+  const onState = useCallback((s) => setLive((cur) => (
+    sameSet(cur.high, s.high) && sameSet(cur.active, s.active) ? cur : { high: s.high, active: s.active }
+  )), []);
   const targets = c.targets ?? [];
 
   return (

@@ -145,8 +145,8 @@ button:disabled { cursor: default; text-decoration: none; }
 .events li.fail button { font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); padding-left: 8px; }
 .events li.none { padding: 6px 0; font-style: italic; }
 
-.kinds { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 28px; }
-.kinds button { font-size: 12px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 20px; }
+.kinds button { min-width: 44px; min-height: 44px; padding: 0 4px; font-size: 12px; }
 .kinds button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .kinds .n { letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
 
@@ -155,9 +155,9 @@ button:disabled { cursor: default; text-decoration: none; }
 .checks.fail .failed { font-weight: 600; }
 .check-sum .sofar { text-transform: none; letter-spacing: 0.02em; font-style: italic; }
 .check-fails { margin: 8px 0 0; padding: 0; list-style: none; font-size: 15px; }
-.check-fails button { display: grid; grid-template-columns: 6.5em 1fr; width: 100%; padding: 2px 0 2px 8px; text-align: left; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; box-shadow: inset 3px 0 0 var(--ink); }
+.check-fails button { display: grid; grid-template-columns: 6.5em 1fr; width: 100%; min-height: 44px; align-items: center; padding: 2px 0 2px 8px; text-align: left; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; box-shadow: inset 3px 0 0 var(--ink); }
 .check-fails li.later button { font-style: italic; }
-.check-fails .more { padding: 2px 0 0 8px; font-style: italic; }
+.check-fails .more { padding: 6px 0 0 8px; font-style: italic; }
 
 .lanes { margin-top: 28px; }
 .lanes h3 { margin: 22px 0 6px; font-weight: 400; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
@@ -173,6 +173,7 @@ button:disabled { cursor: default; text-decoration: none; }
 .strip .seg.now rect { fill: var(--ink); }
 .strip .seg.now text { fill: var(--paper); }
 .strip .line { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.strip .dot { fill: var(--ink); }
 .strip .zero { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
 .strip .scale { font: italic 400 12px var(--serif); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
 .strip .axis line { stroke: var(--ink); stroke-width: 1; }

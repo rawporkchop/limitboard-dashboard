@@ -21,6 +21,17 @@ export function num(v) {
 
 export const isOk = (v) => v === true || v === 1 || v === 'pass' || v === 'ok';
 
+// An analog net's label and unit. TIMELINE.md says analog values are volts, but some
+// writers put another unit at the end of the net name ("I(U21 discharge) mA"), and an
+// optional fifth field may name it outright. Volts if neither.
+const UNIT = /^(.*\S)\s+((?:[pnu\u00B5mkM]?(?:V|A|W|Hz|\u03A9))|%|\u00B0C)$/;
+export function analogUnit(net, unit) {
+  const name = str(net);
+  if (typeof unit === 'string' && unit.trim()) return { label: name, unit: unit.trim() };
+  const m = UNIT.exec(name);
+  return m ? { label: m[1], unit: m[2] } : { label: name, unit: 'V' };
+}
+
 export const rawText = (e) => {
   try { return JSON.stringify(e); } catch { return ''; }
 };
@@ -44,7 +55,10 @@ export function describe(e, gpio) {
       const arrow = dir === 'rx' ? '\u25C4 rx' : dir === 'tx' ? '\u25BA tx' : q(dir);
       return `${arrow}  ${q(type)}${note ? `  (${str(note)})` : ''}`;
     }
-    case 'analog': return `${q(e[2])} ${num(e[3])} V`;
+    case 'analog': {
+      const { label, unit } = analogUnit(e[2], e[4]);
+      return `${label || '?'} ${num(e[3])} ${unit}`;
+    }
     case 'check': {
       const detail = str(e[4]);
       return `${isOk(e[3]) ? 'pass' : 'FAIL'}  ${q(e[2])}${detail ? `: ${detail}` : ''}`;
@@ -83,6 +97,7 @@ export function model(tl) {
   const pins = new Map(); // gpio -> [{t, v}]
   const states = new Map(); // machine -> [{t, v, i}]
   const analog = new Map(); // net -> [{t, v, i}]
+  const units = new Map(); // net -> {label, unit}
   const i2c = []; // [{t, ref}], only those that reached a known part
   const checks = []; // [{t, i, ok, name, detail, passed}], passed counts up to and including this one
   const kinds = new Map(); // kind -> count
@@ -95,7 +110,12 @@ export function model(tl) {
       case 'pin': case 'in': push(pins, e[2], { t, v: e[3] }); break;
       case 'i2c': if (e[4]) i2c.push({ t, ref: e[4] }); break;
       case 'state': push(states, str(e[2]), { t, v: str(e[3]), i }); break;
-      case 'analog': push(analog, str(e[2]), { t, v: Number(e[3]), i }); break;
+      case 'analog': {
+        const net = str(e[2]);
+        push(analog, net, { t, v: Number(e[3]), i });
+        if (!units.has(net)) units.set(net, analogUnit(net, e[4]));
+        break;
+      }
       case 'check': {
         const ok = isOk(e[3]);
         if (ok) passed++;
@@ -109,7 +129,7 @@ export function model(tl) {
   const live = series.filter((s) => s.values.length);
   const start = Math.min(0, events.length ? events[0][0] : 0, ...live.map((s) => s.t0));
   const end = Math.max(start, events.length ? events.at(-1)[0] : start, ...live.map((s) => s.end));
-  return { events, series, pins, states, analog, i2c, checks, kinds, start, end, truncated: !!tl?.truncated };
+  return { events, series, pins, states, analog, units, i2c, checks, kinds, start, end, truncated: !!tl?.truncated };
 }
 
 const asModel = (tl) => (tl?.kinds instanceof Map ? tl : model(tl));
