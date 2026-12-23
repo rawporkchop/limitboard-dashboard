@@ -1,0 +1,254 @@
+{
+ "schema": 3,
+ "project": "LIMIT-1 Audio",
+ "team": {
+  "id": "arthur",
+  "name": "Arthur"
+ },
+ "owners": [
+  {
+   "id": "shared",
+   "name": "Shared"
+  },
+  {
+   "id": "arthur",
+   "name": "Arthur"
+  }
+ ],
+ "hardware": {
+  "revision": "R0",
+  "parts": 0
+ },
+ "run": {
+  "commit": "0000000sample",
+  "message": "",
+  "branch": "main",
+  "url": "",
+  "time": "2026-12-22T12:00:00+00:00"
+ },
+ "totals": {
+  "pass": 21,
+  "fail": 0,
+  "skip": 0,
+  "xfail": 1
+ },
+ "stages": [
+  {
+   "id": "hardware",
+   "owner": "shared",
+   "name": "Hardware",
+   "state": "pass",
+   "counts": {
+    "pass": 21,
+    "fail": 0,
+    "skip": 0,
+    "xfail": 1
+   },
+   "suites": [
+    {
+     "name": "suite a",
+     "cases": [
+      {
+       "name": "case 01",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.006
+      },
+      {
+       "name": "case 02",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 03",
+       "group": "group 1",
+       "status": "xfail",
+       "message": "Sample message.",
+       "time": 0.001
+      },
+      {
+       "name": "case 04",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 05",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 06",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 07",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 08",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 09",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 10",
+       "group": "group 2",
+       "status": "pass",
+       "message": "",
+       "time": 0.001
+      },
+      {
+       "name": "case 11",
+       "group": "group 2",
+       "status": "pass",
+       "message": "",
+       "time": 0.001
+      },
+      {
+       "name": "case 12",
+       "group": "group 2",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 13",
+       "group": "group 2",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 14",
+       "group": "group 2",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 15",
+       "group": "group 2",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 16",
+       "group": "group 3",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 17",
+       "group": "group 3",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 18",
+       "group": "group 3",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 19",
+       "group": "group 3",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 20",
+       "group": "group 4",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 21",
+       "group": "group 4",
+       "status": "pass",
+       "message": "",
+       "time": 0.0
+      },
+      {
+       "name": "case 22",
+       "group": "group 4",
+       "status": "pass",
+       "message": "",
+       "time": 0.001
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "commit": "0000000sample",
+   "time": "2026-12-01T12:00:00+00:00",
+   "pass": 50,
+   "fail": 0,
+   "stages": {}
+  },
+  {
+   "commit": "0000001sample",
+   "time": "2026-12-02T04:00:00+00:00",
+   "pass": 50,
+   "fail": 0,
+   "stages": {}
+  },
+  {
+   "commit": "0000002sample",
+   "time": "2026-12-02T20:00:00+00:00",
+   "pass": 50,
+   "fail": 0,
+   "stages": {}
+  },
+  {
+   "commit": "0000003sample",
+   "time": "2026-12-03T12:00:00+00:00",
+   "pass": 50,
+   "fail": 0,
+   "stages": {}
+  },
+  {
+   "commit": "0000004sample",
+   "time": "2026-12-04T04:00:00+00:00",
+   "pass": 50,
+   "fail": 0,
+   "stages": {}
+  },
+  {
+   "commit": "0000005sample",
+   "time": "2026-12-04T20:00:00+00:00",
+   "pass": 50,
+   "fail": 0,
+   "stages": {}
+  }
+ ]
+}

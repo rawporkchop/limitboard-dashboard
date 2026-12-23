@@ -45,18 +45,20 @@ function Stage({ stage }) {
 function StageList({ stages, label }) {
   return (
     <section className="stages" aria-label={label}>
-      {stages.map((s) => <Stage key={`${s.team}-${s.id}`} stage={s} />)}
+      {stages.map((s) => <Stage key={`${s.owner}-${s.id}`} stage={s} />)}
     </section>
   );
 }
 
-// Schema 2 groups stages by team; schema 1 has no teams and renders as one list.
-export default function Stages({ stages, teams }) {
-  if (!teams?.length) return <StageList stages={stages} label="Stages" />;
-  return teams.map((t) => (
-    <div className="team" key={t.id}>
-      <h2>{t.name}</h2>
-      <StageList stages={stages.filter((s) => s.team === t.id)} label={t.name} />
-    </div>
-  ));
+// One section per owner: "Shared" first, then the team.
+export default function Stages({ stages, owners }) {
+  return owners.map((o) => {
+    const mine = stages.filter((s) => s.owner === o.id);
+    return (
+      <div className="team" key={o.id}>
+        <h2>{o.name}</h2>
+        {mine.length ? <StageList stages={mine} label={o.name} /> : <p className="empty">No stages yet.</p>}
+      </div>
+    );
+  });
 }

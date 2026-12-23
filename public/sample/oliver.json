@@ -1,6 +1,20 @@
 {
- "schema": 2,
+ "schema": 3,
  "project": "LIMIT-1 Audio",
+ "team": {
+  "id": "oliver",
+  "name": "Oliver"
+ },
+ "owners": [
+  {
+   "id": "shared",
+   "name": "Shared"
+  },
+  {
+   "id": "oliver",
+   "name": "Oliver"
+  }
+ ],
  "hardware": {
   "revision": "R0",
   "parts": 0
@@ -13,7 +27,7 @@
   "time": "2026-12-22T12:00:00+00:00"
  },
  "totals": {
-  "pass": 50,
+  "pass": 54,
   "fail": 0,
   "skip": 0,
   "xfail": 1
@@ -21,6 +35,7 @@
  "stages": [
   {
    "id": "hardware",
+   "owner": "shared",
    "name": "Hardware",
    "state": "pass",
    "counts": {
@@ -150,7 +165,7 @@
        "group": "group 3",
        "status": "pass",
        "message": "",
-       "time": 0.001
+       "time": 0.0
       },
       {
        "name": "case 18",
@@ -189,11 +204,11 @@
       }
      ]
     }
-   ],
-   "team": "team-a"
+   ]
   },
   {
    "id": "skeleton",
+   "owner": "oliver",
    "name": "Firmware",
    "state": "planned",
    "counts": {
@@ -202,11 +217,11 @@
     "skip": 0,
     "xfail": 0
    },
-   "suites": [],
-   "team": "team-a"
+   "suites": []
   },
   {
    "id": "behavioral",
+   "owner": "oliver",
    "name": "Behavioral",
    "state": "pass",
    "counts": {
@@ -224,7 +239,7 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 2e-06
+       "time": 1.8e-05
       },
       {
        "name": "case 02",
@@ -238,14 +253,14 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 0.0
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 1e-06
       },
       {
        "name": "case 05",
@@ -266,7 +281,7 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 1e-06
       },
       {
        "name": "case 08",
@@ -292,14 +307,14 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 3e-06
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 2e-06
       },
       {
        "name": "case 03",
@@ -313,21 +328,21 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 8.1e-05
+       "time": 0.000149
       },
       {
        "name": "case 05",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.000765
+       "time": 0.001403
       },
       {
        "name": "case 06",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 8e-06
+       "time": 1.5e-05
       },
       {
        "name": "case 07",
@@ -367,7 +382,7 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 1e-06
       },
       {
        "name": "case 04",
@@ -386,28 +401,28 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 2e-06
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 2e-06
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 1e-06
       },
       {
        "name": "case 04",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.0
+       "time": 1e-06
       },
       {
        "name": "case 05",
@@ -428,7 +443,7 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 1e-06
+       "time": 4e-06
       },
       {
        "name": "case 08",
@@ -439,55 +454,15 @@
       }
      ]
     }
-   ],
-   "team": "team-a"
+   ]
   },
   {
    "id": "emulation",
+   "owner": "oliver",
    "name": "Emulation",
-   "state": "planned",
-   "counts": {
-    "pass": 0,
-    "fail": 0,
-    "skip": 0,
-    "xfail": 0
-   },
-   "suites": [],
-   "team": "team-a"
-  },
-  {
-   "id": "system",
-   "name": "System",
-   "state": "planned",
-   "counts": {
-    "pass": 0,
-    "fail": 0,
-    "skip": 0,
-    "xfail": 0
-   },
-   "suites": [],
-   "team": "team-a"
-  },
-  {
-   "id": "hil",
-   "name": "Hardware in loop",
-   "state": "planned",
-   "counts": {
-    "pass": 0,
-    "fail": 0,
-    "skip": 0,
-    "xfail": 0
-   },
-   "suites": [],
-   "team": "team-a"
-  },
-  {
-   "id": "bench",
-   "team": "team-b",
-   "name": "Bench",
    "state": "pass",
    "counts": {
-    "pass": 3,
+    "pass": 4,
     "fail": 0,
     "skip": 0,
     "xfail": 0
@@ -501,25 +476,58 @@
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.01
+       "time": 0.025
       },
       {
        "name": "case 02",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.01
+       "time": 0.015
       },
       {
        "name": "case 03",
        "group": "group 1",
        "status": "pass",
        "message": "",
-       "time": 0.01
+       "time": 0.008
+      },
+      {
+       "name": "case 04",
+       "group": "group 1",
+       "status": "pass",
+       "message": "",
+       "time": 0.016
       }
      ]
     }
    ]
+  },
+  {
+   "id": "system",
+   "owner": "oliver",
+   "name": "System",
+   "state": "planned",
+   "counts": {
+    "pass": 0,
+    "fail": 0,
+    "skip": 0,
+    "xfail": 0
+   },
+   "suites": []
+  },
+  {
+   "id": "hil",
+   "owner": "oliver",
+   "name": "Hardware in loop",
+   "state": "planned",
+   "counts": {
+    "pass": 0,
+    "fail": 0,
+    "skip": 0,
+    "xfail": 0
+   },
+   "suites": []
   }
  ],
  "history": [
@@ -746,16 +754,6 @@
    "pass": 50,
    "fail": 0,
    "stages": {}
-  }
- ],
- "teams": [
-  {
-   "id": "team-a",
-   "name": "Team A"
-  },
-  {
-   "id": "team-b",
-   "name": "Team B"
   }
  ]
 }

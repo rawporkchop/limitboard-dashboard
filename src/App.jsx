@@ -1,24 +1,29 @@
 import { useCallback, useEffect, useState } from 'react';
+import { config } from './lib/config.js';
 import { setToken } from './lib/auth.js';
-import { AuthError, isDemo, loadStatus } from './lib/source.js';
+import { useHashRoute } from './lib/route.js';
+import { AuthError, MissingError, isDemo, loadStatus } from './lib/source.js';
 import Header from './components/Header.jsx';
 import Stages from './components/Stages.jsx';
 import History from './components/History.jsx';
 import TokenForm from './components/TokenForm.jsx';
+import TeamIndex from './components/TeamIndex.jsx';
 
-export default function App() {
+function TeamPage({ team }) {
   const [status, setStatus] = useState(null);
   const [error, setError] = useState(null); // { auth: bool, message }
 
   const load = useCallback(async () => {
     setError(null);
+    setStatus(null);
     try {
-      setStatus(await loadStatus());
+      setStatus(await loadStatus(team.id));
     } catch (e) {
-      const auth = e instanceof AuthError;
-      setError({ auth, message: auth ? (e.message === 'no token' ? '' : 'Not authorized.') : e.message });
+      if (e instanceof AuthError) setError({ auth: true, message: e.message === 'no token' ? '' : 'Not authorized.' });
+      else if (e instanceof MissingError) setError({ auth: false, message: 'No results yet.' });
+      else setError({ auth: false, message: e.message });
     }
-  }, []);
+  }, [team.id]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -28,8 +33,8 @@ export default function App() {
   return (
     <>
       <main>
-        <Header status={status} />
-        {status && <Stages stages={status.stages} teams={status.teams} />}
+        <Header team={team} status={status} />
+        {status && <Stages stages={status.stages} owners={status.owners} />}
         {status && <History runs={status.history} />}
         {error?.auth && <TokenForm onSubmit={signIn} />}
         {error?.message && <p className="message">{error.message}</p>}
@@ -39,4 +44,10 @@ export default function App() {
       )}
     </>
   );
+}
+
+export default function App() {
+  const route = useHashRoute();
+  const team = config.teams.find((t) => t.id === route);
+  return team ? <TeamPage key={team.id} team={team} /> : <TeamIndex teams={config.teams} />;
 }
