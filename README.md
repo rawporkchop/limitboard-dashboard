@@ -8,6 +8,10 @@ no project data: in the browser each page reads from the private repo's
 - Click a result to open it: `#<team>/<owner>/<stage>/<group>/<case>` shows the result, the
   parts and nets it is about on the 3D board, and playback of its timeline if it has one.
 - Teams are listed in `src/lib/config.js`.
+- Playback understands every timeline kind (`pin`, `in`, `adc`, `i2c`, `log`, `state`, `pd`,
+  `analog`, `check`) and top-level `series`: a checks summary, state machine and analog lanes,
+  waveform plots, and an event list filtered by kind. Unknown kinds are listed raw.
+  The parsing is in `src/lib/timeline.js` and `src/lib/plot.js` (no React, testable with node).
 
 ```
 npm install

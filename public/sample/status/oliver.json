@@ -27,10 +27,10 @@
   "time": "2026-12-22T12:00:00+00:00"
  },
  "totals": {
-  "pass": 54,
+  "pass": 53,
   "fail": 0,
   "skip": 0,
-  "xfail": 1
+  "xfail": 2
  },
  "stages": [
   {
@@ -379,10 +379,10 @@
    "name": "Behavioral",
    "state": "pass",
    "counts": {
-    "pass": 29,
+    "pass": 28,
     "fail": 0,
     "skip": 0,
-    "xfail": 0
+    "xfail": 1
    },
    "suites": [
     {
@@ -433,8 +433,8 @@
       {
        "name": "case 04",
        "group": "group 1",
-       "status": "pass",
-       "message": "",
+       "status": "xfail",
+       "message": "Sample known failure: two checks fail.",
        "time": 1e-06,
        "targets": [
         "U2",

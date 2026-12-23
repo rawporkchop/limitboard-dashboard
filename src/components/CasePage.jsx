@@ -62,7 +62,7 @@ function Result({ team, stage, c }) {
         <p className="message">{boardError ? 'Board unavailable.' : 'Loading board'}</p>
       )}
 
-      {timeline && board && <Playback timeline={timeline} gpio={board.gpio} onState={onState} />}
+      {timeline && (board || boardError) && <Playback key={c.timeline} timeline={timeline} gpio={board?.gpio} onState={onState} />}
       {timelineError && <p className="message">Playback unavailable.</p>}
     </>
   );
